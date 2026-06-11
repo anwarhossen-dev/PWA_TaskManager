@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PWA Task Manager + CV</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+</head>
+<body>
+<div class="container">
+
+<h1>PWA Task Manager + CV</h1>
+
+<!-- Task Manager -->
+<h2>Task Manager</h2>
+<form id="taskForm">
+  <input type="text" id="taskInput" placeholder="Enter new task..." required>
+  <button type="submit">Add Task</button>
+</form>
+<ul id="taskList"></ul>
+
+<hr>
+
+<!-- CV Generator -->
+<h2>CV Generator</h2>
+<form id="cvForm">
+  <input type="text" id="name" placeholder="Full Name / নাম" required>
+  <input type="text" id="position" placeholder="Position / পদবী">
+  <input type="text" id="address" placeholder="Address / ঠিকানা">
+  <input type="text" id="phone" placeholder="Phone / মোবাইল">
+  <input type="email" id="email" placeholder="Email / ইমেইল">
+  <input type="text" id="linkedin" placeholder="LinkedIn">
+  <input type="text" id="github" placeholder="GitHub">
+  <textarea id="summary" rows="3" placeholder="Summary / সারাংশ"></textarea>
+  <input type="text" id="skills" placeholder="Skills / দক্ষতা (comma separated)">
+  <textarea id="education" rows="2" placeholder="Education / শিক্ষাগত যোগ্যতা"></textarea>
+  <textarea id="experience" rows="2" placeholder="Work Experience / কর্ম অভিজ্ঞতা"></textarea>
+  <textarea id="projects" rows="2" placeholder="Projects / প্রজেক্ট"></textarea>
+  <input type="text" id="languages" placeholder="Languages / ভাষা">
+  <button type="button" onclick="generateCV()">Generate CV</button>
+  <button type="button" onclick="downloadPDF()">Download PDF</button>
+</form>
+
+<div id="cvPreview" style="border:1px solid #ccc; padding:15px; margin-top:10px;"></div>
+
+</div>
+
+<script src="app.js"></script>
+<script src="cv.js"></script>
+
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(reg => console.log('Service Worker registered', reg))
+      .catch(err => console.log('Service Worker failed', err));
+  });
+}
+</script>
+
+</body>
+</html>
